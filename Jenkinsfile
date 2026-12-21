@@ -7,12 +7,10 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/vvce24cse0277-max/ven.git',
-                    credentialsId: 'github-token'
+                    url: 'https://github.com'
             }
         }
 
@@ -24,26 +22,24 @@ pipeline {
 
         stage('Test') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                sh 'mvn package'
+                bat 'mvn package'
             }
         }
 
         stage('Run Application') {
             steps {
-                sh 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
+                bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
             }
         }
     }
 
-    
     post {
-
         success {
             emailext (
                 subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
