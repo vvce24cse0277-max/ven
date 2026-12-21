@@ -12,13 +12,13 @@ pipeline {
         stage('Checkout') {
             steps {
                 slackSend(
-                    channel: 'C0CT2TK8S82',
+                    channel: 'C0CUFM0DLQ1',
                     color: '#439FE0',
                     message: "🚀 *STARTED:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] has started.\n<${env.BUILD_URL}|View Build>"
                 )
 
                 git branch: 'main',
-                    url: 'https://github.com/Naveen04jan/ven.git',
+                    url: 'https://github.com/vvce24cse0277-max/ven.git',
                     credentialsId: 'Github-Token'
 
                 echo 'Source code downloaded successfully'
@@ -57,21 +57,21 @@ pipeline {
     post {
         success {
             slackSend(
-                channel: 'C0CT2TK8S82',
+                channel: 'C0CUFM0DLQ1',
                 color: 'good',
                 message: "✅ *SUCCESS:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] built and ran successfully.\n<${env.BUILD_URL}|View Build>"
             )
         }
         failure {
             slackSend(
-                channel: 'C0CT2TK8S82',
+                channel: 'C0CUFM0DLQ1',
                 color: 'danger',
                 message: "❌ *FAILURE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] failed.\n<${env.BUILD_URL}console|View Console Logs>"
             )
         }
         unstable {
             slackSend(
-                channel: 'C0CT2TK8S82',
+                channel: 'C0CUFM0DLQ1',
                 color: 'warning',
                 message: "⚠️ *UNSTABLE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] finished with test warnings or failures.\n<${env.BUILD_URL}|View Build>"
             )
